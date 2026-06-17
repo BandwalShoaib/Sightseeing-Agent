@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<title>Sightseeing Agent</title>
+			<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+	<body class="bg-light">
+		<div class="container py-5">
+			<h1 class="text-center mb-4">Sightseeing Agent</h1>
+
+			<!-- Search Form -->
+			<form action="/search" method="get" class="d-flex justify-content-center mb-5">
+				<input type="text" class="form-control w-25 me-2" name="city" placeholder="Enter city name" required="">
+					<input type="number" class="form-control w-25 me-2" name="days" placeholder="Number of days" min="1" max="10" required="">
+						<button type="submit" class="btn btn-primary">Search</button>
+					</form>
+
+			<!-- Weather -->
+			{% if weather and weather.status == "ok" %}
+			<div class="alert alert-info">
+				<strong>Weather in {{ city }}:</strong>
+				{{ weather.weather }}, {{ weather.temperature }}°C (Feels like {{ weather.feels_like }}°C)
+			</div>
+			{% endif %}
+
+			<!-- Best Time -->
+			{% if best_time %}
+			<div class="alert alert-success">
+				<strong>Best Time to Visit {{ city }}:</strong> {{ best_time }}
+			</div>
+			{% endif %}
+
+			<!-- Attractions -->
+			{% if attractions %}
+			<h2 class="mb-4">Top Attractions in {{ city }}</h2>
+			<ul class="list-group mb-4">
+				{% for item in attractions %}
+				<li class="list-group-item">
+					<strong>{{ item.title }}</strong>: {{ item.summary }}
+				</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+
+			<!-- Hotels -->
+			{% if hotels %}
+			<h2 class="mb-4">Hotels in {{ city }}</h2>
+			<div class="row">
+				{% for hotel in hotels %}
+				<div class="col-md-4 mb-4">
+					<div class="card shadow-sm h-100">
+						<div class="card-body">
+							<h5 class="card-title">{{ hotel.name }}</h5>
+							<p class="card-text">{{ hotel.description }}</p>
+							<a href="{{ hotel.link }}" target="_blank" class="btn btn-sm btn-outline-primary">View</a>
+						</div>
+					</div>
+				</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+
+			<!-- Itinerary -->
+			{% if itinerary %}
+			<h2 class="mb-4">Suggested Itinerary</h2>
+			<ul class="list-group">
+				{% for day in itinerary %}
+				<li class="list-group-item">{{ day }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+		</div>
+	</body>
+</html>

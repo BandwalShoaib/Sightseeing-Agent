@@ -1,0 +1,10 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+starlette==0.36.3
+jinja2==3.1.2
+requests
+wikipedia
+beautifulsoup4
+langchain
+chromadb
+langchain-huggingface

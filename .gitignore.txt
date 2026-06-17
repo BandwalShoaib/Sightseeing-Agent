@@ -1,0 +1,17 @@
+# Ignore Python virtual environment
+venv/
+
+# Ignore Visual Studio cache and solution files
+.vs/
+*.sln
+*.suo
+*.user
+*.vsidx
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore logs and temp files
+*.log
+*.tmp
